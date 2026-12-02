@@ -178,3 +178,61 @@ if ($search !== '') {
 $schedules_list = $conn->query("SELECT * FROM matches_schedules ORDER BY event_date DESC");
 ?>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Control Panel - NSBM SportsHub</title>
+    <link rel="stylesheet" href="style.css?v=9.7">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body class="admin-page-body">
+
+    <header class="admin-header">
+        <a href="index.php" class="logo">
+            <img src="logo2.png" alt="Logo">
+        </a>
+        <div class="user-auth">
+            <div class="profile-box">
+                <div class="avatar-circle"><?= strtoupper($_SESSION['name'][0] ?? 'A') ?></div>
+                <div class="dropdown">
+                    <a href="profile.php">My account</a>
+                    <a href="logout.php">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <?php if (!empty($alerts)): ?>
+    <div class="alert-box">
+        <?php foreach($alerts as $alert): ?>
+        <div class="alert <?= $alert['type'] ?>">
+            <i class='bx <?= $alert['type'] === 'success' ? 'bxs-check-circle' : 'bxs-x-circle'; ?>'></i>
+            <span><?= htmlspecialchars($alert['message']); ?></span>
+        </div>
+        <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
+
+    <section class="admin-hero-section">
+        <?php if ($view === 'dashboard'): ?>
+            <h1 class="admin-main-title">Admin Control Panel</h1>
+
+            <div class="canva-card-container">
+                <a href="admin.php?view=clubs" class="canva-card">
+                    <h2>Active<br>clubs</h2>
+                </a>
+
+                <a href="admin.php?view=approvals" class="canva-card">
+                    <h2>Student<br>Membership<br>Approvals</h2>
+                </a>
+
+                <a href="admin.php?view=bookings" class="canva-card">
+                    <h2>Facility Booking<br>Request</h2>
+                </a>
+
+                <a href="admin.php?view=schedules" class="canva-card">
+                    <h2>Manage<br>Schedules &<br>Matches</h2>
+                </a>
+            </div>
